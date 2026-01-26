@@ -6,12 +6,15 @@ I have done a ton of study on all things AI at this point. The study includes th
 
 Here is a list of the places I'm finding the most helpfull and my code as a sort of journal of my progress.
 
+When I first started looking around I ran into [Building a neural network FROM SCRATCH (no Tensorflow/Pytorch, just numpy & math)](https://www.youtube.com/watch?v=w8yWXqWQYmU) which looked really promising but I needed to study a bunch first. Just ran by it again and everything made sense. Awesome tutorial. Amazing how some serious study can make everything understandable.
+
 The first tutorial I worked through is [Building a Neural Network from Scratch in Python](https://medium.com/@murmuarpan530/building-a-neural-network-from-scratch-in-python-e78203471870) After working through some other tutorials I would like to return and work on building this idea out more as a base in my library. Im still somewhat foggy on cross entropy and softmax so I'm studing those topic at the moment.
 
 Other tutorials I have been working on include [Model Training and Evaluation](https://medium.com/@murmuarpan530/model-training-and-evaluation-2f86037c9509). I like this one because it teaches you to save the model you create to file and also load the file back and display it.
 
 I have been working on two others that were the actually start of my journey but I have not finished them yet. I followed links I found in them and bounced around alot to get a deep understanding first. The first one I started was [Create a Large Language Model from Scratch with Python – Tutorial](https://www.youtube.com/watch?v=UU1WVnMk4E8). Through him I was introduced to Andrey Karpathy. My favorite of his is [Let's build GPT: from scratch, in code, spelled out.](https://www.youtube.com/watch?v=kCc8FmEb1nY).
 
-After I work out a few more nuonces I plan to finish both of these and upload them to here. After that start my own list of agents to get more practice. Then off to build the new library. Thanks to my job and friends for all your support.
+Heres another great resource. For the moment I'm going to work on this series first. [Neural Networks Zero to Hero](https://www.youtube.com/watch?v=VMj-3S1tku0&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ&index=2)
 
+After I work out a few more nuonces I plan to finish both of these and upload them to here. After that start my own list of agents to get more practice. Then off to build the new library. Thanks to my job and friends for all your support.
 
