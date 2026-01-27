@@ -10,7 +10,7 @@ When I first started looking around I ran into [Building a neural network FROM S
 
 I just ran into this on the numpy website. [Deep learning on MNIST](https://numpy.org/numpy-tutorials/tutorial-deep-learning-on-mnist/). Working on commenting the exact proccesses of each function for a really deep understanding of the intricacies.
 
-Going to start doing competition at [Kaggle Competitions](https://www.kaggle.com/competitions) as soon as I feel comfortable.
+Going to start doing competition at [Kaggle Competitions](https://www.kaggle.com/competitions){target='_blank'} as soon as I feel comfortable.
 [![Video Thumbnail](https://img.youtube.com/vi/8yZMXCaFshs/maxresdefault.jpg)](https://www.youtube.com/watch?v=8yZMXCaFshs)
 
 The first tutorial I worked through is [Building a Neural Network from Scratch in Python](https://medium.com/@murmuarpan530/building-a-neural-network-from-scratch-in-python-e78203471870) After working through some other tutorials I would like to return and work on building this idea out more as a base in my library. Im still somewhat foggy on cross entropy and softmax so I'm studing those topic at the moment.
