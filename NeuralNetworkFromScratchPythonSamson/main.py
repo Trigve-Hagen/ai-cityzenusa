@@ -1,25 +1,44 @@
 import numpy as np
 import pandas as pd
 from matplotlib import pyplot as plt
+import struct
+import os
 
 data = pd.read_csv('mnist_train.csv')
 data = np.array(data)
+
+# outputs a tuple (number_of_rows, number_of_columns)
 m, n = data.shape
+# randomly rearrange the elements of a sequence in-place
 np.random.shuffle(data)
 
+# performs a slicing operation on a sequence (such as a string, list, or array)
+# named data. It extracts a new subset of data starting from index 0 up to,
+# but not including, index 1000
 data_dev = data[0:1000].T
 Y_dev = data_dev[0]
+
+# extracts a new sequence containing elements starting from index 1 up to,
+# but not including, the element at index n
 X_dev = data_dev[1:n]
 X_dev = X_dev / 255
 
+# The numpy array.T attribute finds its use in machine learning applications where
+# input data needs to be formatted in a certain way for further processing.
+# It does not modify the original array and only returns the view of the
+# transposed array.
 data_train = data[1000:m].T
 Y_train = data_train[0]
 X_train = data_train[1:n]
+# Normalize the arrays by dividing them by 255 (and thus promoting the data
+# type from uint8 to float64) and then assign the train data variables
 X_train = X_train / 255.
 _,m_train = X_train.shape
 
 print(Y_train)
 
+# This function is creating the weights and
+# bias for each input and hidden layer.
 def init_params():
   W1 = np.random.rand(10, 784) - 0.5 # difference between rand and randn
   b1 = np.random.rand(10, 1) - 0.5
@@ -27,9 +46,14 @@ def init_params():
   b2 = np.random.rand(10, 1) - 0.5
   return W1, b1, W2, b2
 
+# ReLU return either the number or 0
 def ReLU(Z):
   return np.maximum(Z, 0)
 
+# The np.exp() function in Python's NumPy library calculates the exponential of
+# all elements in the input array (or list or scalar). The mathematical
+# operation performed is e^x, where e is Euler's number (approximately 2.71828)
+# and x is the input value.
 def softmax(Z):
   return np.exp(Z) / sum(np.exp(Z))
 
@@ -85,3 +109,29 @@ def gradient_decent(X, Y, alpha, iterations):
   return W1, b1, W2, b2
 
 W1, b1, W2, b2 = gradient_decent(X_train, Y_train, 0.10, 500)
+
+def make_predictions(X, W1, b1, W2, b2):
+    _, _, _, A2 = forward_prop(W1, b1, W2, b2, X)
+    predictions = get_predictions(A2)
+    return predictions
+
+def test_prediction(index, W1, b1, W2, b2):
+    current_image = X_train[:, index, None]
+    prediction = make_predictions(X_train[:, index, None], W1, b1, W2, b2)
+    label = Y_train[index]
+    print("Prediction: ", prediction)
+    print("Label: ", label)
+
+    current_image = current_image.reshape((28, 28)) * 255
+    plt.gray()
+    plt.imshow(current_image, interpolation='nearest')
+    plt.show()
+
+
+test_prediction(0, W1, b1, W2, b2)
+test_prediction(1, W1, b1, W2, b2)
+test_prediction(2, W1, b1, W2, b2)
+test_prediction(3, W1, b1, W2, b2)
+
+dev_predictions = make_predictions(X_dev, W1, b1, W2, b2)
+get_accuracy(dev_predictions, Y_dev)
